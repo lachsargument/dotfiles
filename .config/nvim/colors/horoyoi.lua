@@ -13,6 +13,7 @@ local c = {
     black    = 0,
     white    = 255,
     gray     = 244,
+    silver   = 250,
     lavender = 146,
     sky      = 153,
     periwinkle = 111, -- unused, kept for later
@@ -75,6 +76,27 @@ hl("ModeMsg",      { ctermfg = c.lilac, bold = true })
 -- leave directories white. #afd7ff is the truecolor twin of 153.
 hl("Directory",    { fg = "#afd7ff", ctermfg = c.sky })
 
+-- neo-tree's own defaults for these are guifg-only, which renders as plain
+-- white here. Defining them up front also stops neo-tree from installing
+-- its defaults, since it only fills in groups that are still unset.
+-- A git-ignored entry is drawn with NeoTreeGitIgnored instead of its
+-- file or directory color, so ignored directories recede in gray. Text
+-- strokes are thinner than separator lines and read darker at the same
+-- index, hence 250 here against 244 for separators.
+hl("NeoTreeGitIgnored",     { ctermfg = c.silver })
+link("NeoTreeDotfile",      "Comment")
+link("NeoTreeGitAdded",     "Added")
+link("NeoTreeGitStaged",    "Added")
+link("NeoTreeGitModified",  "Changed")
+link("NeoTreeGitUnstaged",  "Changed")
+link("NeoTreeGitRenamed",   "Changed")
+link("NeoTreeGitDeleted",   "Removed")
+hl("NeoTreeGitUntracked",   { ctermfg = c.mint, italic = true })
+hl("NeoTreeGitConflict",    { ctermfg = c.salmon, bold = true })
+hl("NeoTreeModified",       { ctermfg = c.peach })
+hl("NeoTreeDimText",        { ctermfg = c.gray })
+hl("NeoTreeMessage",        { ctermfg = c.gray, italic = true })
+
 -- Title of the bufferline offset column sitting above the tree.
 hl("HoroyoiTitle", { ctermfg = c.white, bold = true, bg = "none", ctermbg = "none" })
 
@@ -87,6 +109,12 @@ hl("DiffAdd",    { ctermbg = c.bg_green })
 hl("DiffDelete", { ctermbg = c.bg_red })
 hl("DiffChange", { ctermbg = c.bg_gray })
 hl("DiffText",   { ctermbg = c.bg_blue })
+
+-- Foreground counterparts used by git signs and file trees. Neovim's
+-- defaults here are the bright ANSI 9/10/14.
+hl("Added",   { ctermfg = c.mint })
+hl("Changed", { ctermfg = c.peach })
+hl("Removed", { ctermfg = c.salmon })
 
 -- legacy syntax groups
 hl("Comment",      { ctermfg = c.lavender })
