@@ -8,79 +8,60 @@ end
 vim.o.background = "dark"
 vim.g.colors_name = "horoyoi"
 
-local api = vim.api
+-- palette: xterm-256 indices, named by hue
+local c = {
+    black    = 0,
+    white    = 255,
+    gray     = 244,
+    lavender = 146,
+    sky      = 153,
+    periwinkle = 111, -- unused, kept for later
+    mint     = 194,
+    peach    = 223,
+    pink     = 225,
+    orchid   = 219,
+    salmon   = 217,
+    rose     = 224,
+    cream    = 230,
+    lilac    = 183,
+    -- backgrounds
+    bg_green = 22,
+    bg_red   = 52,
+    bg_gray  = 236,
+    bg_blue  = 24,
+    bg_olive = 58,
+}
 
-api.nvim_set_hl(0, "Comment", { ctermfg = 146 })
-api.nvim_set_hl(0, "LineNr",  { ctermfg = 146 })
-api.nvim_set_hl(0, "NonText", { ctermfg = 146 })
-api.nvim_set_hl(0, "EndOfBuffer", { ctermfg = 146, bg = "none", ctermbg = "none" })
+local function hl(name, spec)
+    vim.api.nvim_set_hl(0, name, spec)
+end
 
-api.nvim_set_hl(0, "Statement",    { ctermfg = 153, bold = true })
-api.nvim_set_hl(0, "Function",     { ctermfg = 153, bold = true })
-api.nvim_set_hl(0, "Type",         { ctermfg = 255 })
-api.nvim_set_hl(0, "StorageClass", { ctermfg = 153, bold = true })
+local function link(name, target)
+    hl(name, { link = target })
+end
 
-api.nvim_set_hl(0, "String",       { ctermfg = 223 })
-
-api.nvim_set_hl(0, "Number",       { ctermfg = 194 })
-api.nvim_set_hl(0, "Boolean",      { ctermfg = 194 })
-api.nvim_set_hl(0, "Constant",     { ctermfg = 194 })
-
-api.nvim_set_hl(0, "Operator",     { ctermfg = 255 })
-api.nvim_set_hl(0, "Delimiter",    { ctermfg = 255 })
-
+-- editor UI
 -- bg = "none" lets the terminal background show through.
-api.nvim_set_hl(0, "Normal",       { ctermfg = 255, bg = "none", ctermbg = "none" })
-api.nvim_set_hl(0, "NormalNC",     { bg = "none", ctermbg = "none" })
-api.nvim_set_hl(0, "SignColumn",   { bg = "none", ctermbg = "none" })
+hl("Normal",       { ctermfg = c.white, bg = "none", ctermbg = "none" })
+hl("NormalNC",     { bg = "none", ctermbg = "none" })
+hl("SignColumn",   { bg = "none", ctermbg = "none" })
+hl("LineNr",       { ctermfg = c.lavender })
+hl("NonText",      { ctermfg = c.lavender })
+hl("EndOfBuffer",  { ctermfg = c.lavender, bg = "none", ctermbg = "none" })
 
-api.nvim_set_hl(0, "StatusLine",   { bg = "none", ctermbg = "none", reverse = false })
-api.nvim_set_hl(0, "StatusLineNC", { bg = "none", ctermbg = "none", reverse = false })
+hl("StatusLine",   { bg = "none", ctermbg = "none", reverse = false })
+hl("StatusLineNC", { bg = "none", ctermbg = "none", reverse = false })
 -- Without an explicit ctermfg the separator falls back to Normal's 255 and
 -- draws a glaring white bar; 244 is a mid gray that recedes.
-api.nvim_set_hl(0, "WinSeparator", { ctermfg = 244, bg = "none", ctermbg = "none" })
-api.nvim_set_hl(0, "VertSplit",    { ctermfg = 244, bg = "none", ctermbg = "none" })
+hl("WinSeparator", { ctermfg = c.gray, bg = "none", ctermbg = "none" })
+hl("VertSplit",    { ctermfg = c.gray, bg = "none", ctermbg = "none" })
 
-api.nvim_set_hl(0, "Search",       { ctermbg = 22, ctermfg = 223 })
-api.nvim_set_hl(0, "Visual",       { ctermbg = 255, ctermfg = 0 })
-api.nvim_set_hl(0, "ModeMsg",      { ctermfg = 183, bold = true })
-api.nvim_set_hl(0, "MatchParen",   { ctermbg = 153, ctermfg = 0 })
-api.nvim_set_hl(0, "Cursor",       { ctermbg = 255, ctermfg = 0 })
-api.nvim_set_hl(0, "TermCursor",   { ctermbg = 255, ctermfg = 0 })
-
--- tree-sitter captures
-api.nvim_set_hl(0, "@string.regexp", { ctermfg = 217 })
-api.nvim_set_hl(0, "@variable.builtin", { ctermfg = 219 })
-api.nvim_set_hl(0, "@function.builtin", { ctermfg = 153 })
-api.nvim_set_hl(0, "@type.builtin", { ctermfg = 153 })
-api.nvim_set_hl(0, "@constant.builtin", { ctermfg = 194 })
-api.nvim_set_hl(0, "@keyword", { ctermfg = 153, bold = true })
-api.nvim_set_hl(0, "@attribute.builtin", { ctermfg = 153, bold = true })
-
-api.nvim_set_hl(0, "@string.escape", { ctermfg = 225 })
-api.nvim_set_hl(0, "@string.special", { ctermfg = 225 })
-api.nvim_set_hl(0, "@punctuation.special", { ctermfg = 225 })
-api.nvim_set_hl(0, "@variable", { ctermfg = 225 })
-api.nvim_set_hl(0, "@variable.member", { ctermfg = 225 })
-
-api.nvim_set_hl(0, "@module", { ctermfg = 255 })
-api.nvim_set_hl(0, "@module.builtin", { ctermfg = 153 })
-
-api.nvim_set_hl(0, "@function", { ctermfg = 255 })
-api.nvim_set_hl(0, "@function.call", { ctermfg = 255 })
-api.nvim_set_hl(0, "@function.method", { ctermfg = 255 })
-api.nvim_set_hl(0, "@function.method.call", { ctermfg = 255 })
-
-api.nvim_set_hl(0, "@constructor", { ctermfg = 153 })
-api.nvim_set_hl(0, "@property", { ctermfg = 153 })
-
-api.nvim_set_hl(0, "@tag.delimiter", { ctermfg = 146 })
-api.nvim_set_hl(0, "@tag", { ctermfg = 224 })
-api.nvim_set_hl(0, "@tag.attribute", { ctermfg = 230 })
-api.nvim_set_hl(0, "@markup.raw", { ctermfg = 223 })
-api.nvim_set_hl(0, "@markup.list", { ctermfg = 225 })
-api.nvim_set_hl(0, "@markup.raw.block", { ctermfg = 225 })
-api.nvim_set_hl(0, "@markup.quote", { ctermfg = 255 })
+hl("Cursor",       { ctermfg = c.black, ctermbg = c.white })
+hl("TermCursor",   { ctermfg = c.black, ctermbg = c.white })
+hl("Visual",       { ctermfg = c.black, ctermbg = c.white })
+hl("Search",       { ctermfg = c.peach, ctermbg = c.bg_olive })
+hl("MatchParen",   { ctermfg = c.black, ctermbg = c.sky })
+hl("ModeMsg",      { ctermfg = c.lilac, bold = true })
 
 -- Single source of the blue in neo-tree: NeoTreeDirectoryName and
 -- NeoTreeDirectoryIcon link to Directory, and NeoTreeFileIcon links to the
@@ -91,8 +72,73 @@ api.nvim_set_hl(0, "@markup.quote", { ctermfg = 255 })
 -- The gui fg is inert here (termguicolors is off) but must be present:
 -- neo-tree decides whether to link by probing the target's *gui* color, and
 -- a cterm-only Directory reads as "unset", which would drop the link and
--- leave directories white. #87afff is the truecolor twin of 153.
-api.nvim_set_hl(0, "Directory", { fg = "#87afff", ctermfg = 153 })
+-- leave directories white. #afd7ff is the truecolor twin of 153.
+hl("Directory",    { fg = "#afd7ff", ctermfg = c.sky })
 
 -- Title of the bufferline offset column sitting above the tree.
-api.nvim_set_hl(0, "HoroyoiTitle", { ctermfg = 255, bold = true, bg = "none", ctermbg = "none" })
+hl("HoroyoiTitle", { ctermfg = c.white, bold = true, bg = "none", ctermbg = "none" })
+
+-- diff
+-- Diff backgrounds only, no ctermfg, so syntax colors stay readable.
+-- Without these, Neovim's defaults (ctermbg 10/14) are used, which are glaring
+-- light green/cyan. codediff.nvim reads DiffAdd/DiffDelete as its line color
+-- and uses fixed 28/88 for the char-level highlight on top.
+hl("DiffAdd",    { ctermbg = c.bg_green })
+hl("DiffDelete", { ctermbg = c.bg_red })
+hl("DiffChange", { ctermbg = c.bg_gray })
+hl("DiffText",   { ctermbg = c.bg_blue })
+
+-- legacy syntax groups
+hl("Comment",      { ctermfg = c.lavender })
+hl("Statement",    { ctermfg = c.sky, bold = true })
+hl("StorageClass", { ctermfg = c.sky, bold = true })
+hl("Function",     { ctermfg = c.white, bold = true })
+hl("Type",         { ctermfg = c.sky })
+hl("String",       { ctermfg = c.peach })
+hl("Constant",     { ctermfg = c.mint })
+hl("Number",       { ctermfg = c.mint })
+hl("Boolean",      { ctermfg = c.mint })
+hl("Operator",     { ctermfg = c.white })
+hl("Delimiter",    { ctermfg = c.white })
+
+-- tree-sitter: keywords and types
+hl("@keyword",           { ctermfg = c.sky, bold = true })
+hl("@attribute.builtin", { ctermfg = c.sky, bold = true })
+link("@type",            "Type")
+link("@type.builtin",    "@type")
+hl("@constructor",       { ctermfg = c.sky })
+hl("@module",            { ctermfg = c.white })
+hl("@module.builtin",    { ctermfg = c.sky })
+
+-- tree-sitter: names
+-- C captures struct fields as @property, other parsers as
+-- @variable.member; both are names, not types.
+hl("@variable",          { ctermfg = c.pink })
+hl("@variable.builtin",  { ctermfg = c.orchid })
+link("@variable.member", "@variable")
+link("@property",        "@variable.member")
+hl("@constant.builtin",  { ctermfg = c.mint })
+
+-- Only definitions are bold; calls stay plain so they do not crowd
+-- the line.
+link("@function",             "Function")
+link("@function.method",      "@function")
+hl("@function.call",          { ctermfg = c.white })
+link("@function.method.call", "@function.call")
+hl("@function.builtin",       { ctermfg = c.sky })
+
+-- tree-sitter: strings and special characters
+hl("@string.regexp",       { ctermfg = c.salmon })
+link("@string.escape",     "String")
+hl("@string.special",      { ctermfg = c.pink })
+hl("@character.special",   { ctermfg = c.orchid })
+hl("@punctuation.special", { ctermfg = c.white })
+
+-- tree-sitter: markup and tags
+hl("@tag",              { ctermfg = c.rose })
+hl("@tag.attribute",    { ctermfg = c.cream })
+hl("@tag.delimiter",    { ctermfg = c.lavender })
+hl("@markup.raw",       { ctermfg = c.lilac })
+hl("@markup.raw.block", { ctermfg = c.pink })
+hl("@markup.list",      { ctermfg = c.pink })
+hl("@markup.quote",     { ctermfg = c.white })
