@@ -59,7 +59,7 @@ hl("VertSplit",    { ctermfg = c.gray, bg = "none", ctermbg = "none" })
 
 hl("Cursor",       { ctermfg = c.black, ctermbg = c.white })
 hl("TermCursor",   { ctermfg = c.black, ctermbg = c.white })
-hl("Visual",       { ctermfg = c.black, ctermbg = c.white })
+hl("Visual",       { ctermfg = c.black, ctermbg = c.sky })
 hl("Search",       { ctermfg = c.peach, ctermbg = c.bg_olive })
 hl("MatchParen",   { ctermfg = c.black, ctermbg = c.sky })
 hl("ModeMsg",      { ctermfg = c.lilac, bold = true })
